@@ -1,0 +1,476 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Travel Assist Pro - Your Journey, Simplified</title>
+    <meta name="keywords" content="travel assistance, trip planning, travel concierge, visa help, itinerary planning, flight booking, hotel reservation, travel support, global travel, travel services">
+    <!-- Tailwind CSS CDN -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- Lucide Icons CDN -->
+    <script src="https://unpkg.com/lucide@latest/dist/umd/lucide.js"></script>
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&display=swap');
+
+        body {
+            font-family: 'Inter', sans-serif;
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            -webkit-font-smoothing: antialiased;
+            -moz-osx-font-smoothing: grayscale;
+            min-height: 100vh;
+            display: flex;
+            flex-direction: column;
+        }
+
+        /* Custom background pattern for hero */
+        .bg-hero-pattern {
+            background-image: url("data:image/svg+xml,%3Csvg width='60' height='60' viewBox='0 0 60 60' xmlns='http://www.w3.org/2000/svg'%3E%3Cg fill='%23ffffff' fill-opacity='0.05'%3E%3Ccircle cx='30' cy='30' r='3'/%3E%3C/g%3E%3C/svg%3E");
+        }
+
+        /* Utility for Lucide Icons */
+        .lucide {
+            display: inline-block;
+            vertical-align: middle;
+        }
+
+        /* Mobile menu slide-down animation */
+        @keyframes slideDown {
+            from {
+                opacity: 0;
+                transform: translateY(-20px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        .animate-slideDown {
+            animation: slideDown 0.3s ease-out forwards;
+        }
+
+        /* Fade in up animation */
+        @keyframes fadeInUp {
+            from {
+                opacity: 0;
+                transform: translateY(20px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        .animate-fadeInUp {
+            animation: fadeInUp 0.6s ease-out forwards;
+        }
+
+        .animate-fadeInUp.delay-100 { animation-delay: 0.1s; }
+        .animate-fadeInUp.delay-200 { animation-delay: 0.2s; }
+        .animate-fadeInUp.delay-300 { animation-delay: 0.3s; }
+        .animate-fadeInUp.delay-400 { animation-delay: 0.4s; }
+        .animate-fadeInUp.delay-500 { animation-delay: 0.5s; }
+        .animate-fadeInUp.delay-600 { animation-delay: 0.6s; }
+        .animate-fadeInUp.delay-700 { animation-delay: 0.7s; }
+    </style>
+</head>
+<body class="bg-gray-950 text-gray-100">
+
+    <!-- Navigation Bar -->
+    <header class="bg-gray-900 shadow-lg sticky top-0 z-50">
+        <nav class="container mx-auto px-6 py-4 flex justify-between items-center">
+            <div class="flex items-center">
+                <i data-lucide="plane" class="text-sky-400 mr-2" style="width: 32px; height: 32px;"></i>
+                <a href="#home" class="text-2xl font-bold text-white">Travel Assist Pro</a>
+            </div>
+
+            <!-- Desktop Navigation -->
+            <div class="hidden md:flex space-x-6">
+                <a href="#home" class="text-gray-300 hover:text-sky-400 font-medium transition duration-300 rounded-md py-1 px-2">Home</a>
+                <a href="#services" class="text-gray-300 hover:text-sky-400 font-medium transition duration-300 rounded-md py-1 px-2">Services</a>
+                <a href="#how-it-works" class="text-gray-300 hover:text-sky-400 font-medium transition duration-300 rounded-md py-1 px-2">How It Works</a>
+                <a href="#testimonials" class="text-gray-300 hover:text-sky-400 font-medium transition duration-300 rounded-md py-1 px-2">Testimonials</a>
+                <a href="#contact" class="text-gray-300 hover:text-sky-400 font-medium transition duration-300 rounded-md py-1 px-2">Contact</a>
+            </div>
+
+            <!-- Mobile Menu Button -->
+            <div class="md:hidden">
+                <button id="mobile-menu-button" class="text-gray-300 hover:text-sky-400 focus:outline-none p-2 rounded-md">
+                    <i data-lucide="menu" class="menu-icon" style="width: 28px; height: 28px;"></i>
+                    <i data-lucide="x" class="close-icon hidden" style="width: 28px; height: 28px;"></i>
+                </button>
+            </div>
+        </nav>
+
+        <!-- Mobile Menu Overlay -->
+        <div id="mobile-menu-overlay" class="md:hidden bg-gray-800 shadow-lg py-4 border-t border-gray-700 hidden animate-slideDown">
+            <nav class="flex flex-col items-center space-y-4">
+                <a href="#home" class="text-gray-200 hover:text-sky-400 font-medium transition duration-300 w-full text-center py-2 px-4 rounded-md" onclick="closeMobileMenu()">Home</a>
+                <a href="#services" class="text-gray-200 hover:text-sky-400 font-medium transition duration-300 w-full text-center py-2 px-4 rounded-md" onclick="closeMobileMenu()">Services</a>
+                <a href="#how-it-works" class="text-gray-200 hover:text-sky-400 font-medium transition duration-300 w-full text-center py-2 px-4 rounded-md" onclick="closeMobileMenu()">How It Works</a>
+                <a href="#testimonials" class="text-gray-200 hover:text-sky-400 font-medium transition duration-300 w-full text-center py-2 px-4 rounded-md" onclick="closeMobileMenu()">Testimonials</a>
+                <a href="#contact" class="text-gray-200 hover:text-sky-400 font-medium transition duration-300 w-full text-center py-2 px-4 rounded-md" onclick="closeMobileMenu()">Contact</a>
+            </nav>
+        </div>
+    </header>
+
+    <!-- Hero Section -->
+    <section id="home" class="relative bg-gradient-to-br from-indigo-950 to-gray-900 text-white py-24 md:py-36 overflow-hidden flex-grow flex items-center justify-center">
+        <div class="absolute inset-0 bg-hero-pattern opacity-10"></div>
+        <div class="container mx-auto px-6 relative z-10 text-center">
+            <h1 class="text-4xl md:text-6xl font-extrabold leading-tight mb-4 animate-fadeInUp">
+                Your Journey, Simplified.
+            </h1>
+            <p class="text-lg md:text-xl mb-10 opacity-90 max-w-3xl mx-auto animate-fadeInUp delay-200">
+                Effortless travel planning and expert assistance for every step of your adventure.
+            </p>
+            <a
+                href="#contact"
+                class="inline-flex items-center px-8 py-4 bg-sky-500 text-white font-bold rounded-full shadow-lg hover:bg-sky-600 transition duration-300 transform hover:scale-105 animate-fadeInUp delay-300"
+            >
+                Get Started Today <i data-lucide="chevron-right" class="ml-2" style="width: 20px; height: 20px;"></i>
+            </a>
+        </div>
+    </section>
+
+    <!-- Services Section -->
+    <section id="services" class="py-16 md:py-24 bg-gray-900">
+        <div class="container mx-auto px-6">
+            <h2 class="text-3xl md:text-4xl font-bold text-center text-white mb-12 animate-fadeInUp">
+                Our Comprehensive Services
+            </h2>
+            <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-8">
+                <div class="bg-gray-800 rounded-xl shadow-lg p-8 flex flex-col items-center text-center transform hover:scale-105 transition-transform duration-300 animate-fadeInUp delay-100">
+                    <i data-lucide="plane-takeoff" class="text-sky-400 mb-4" style="width: 48px; height: 48px;"></i>
+                    <h3 class="text-xl font-semibold text-white mb-2">Flight & Accommodation</h3>
+                    <p class="text-gray-300 text-sm">Seamless booking for flights, hotels, and rentals worldwide.</p>
+                </div>
+                <div class="bg-gray-800 rounded-xl shadow-lg p-8 flex flex-col items-center text-center transform hover:scale-105 transition-transform duration-300 animate-fadeInUp delay-200">
+                    <i data-lucide="passport" class="text-sky-400 mb-4" style="width: 48px; height: 48px;"></i>
+                    <h3 class="text-xl font-semibold text-white mb-2">Visa & Document Support</h3>
+                    <p class="text-gray-300 text-sm">Expert guidance and assistance with visa applications and travel documents.</p>
+                </div>
+                <div class="bg-gray-800 rounded-xl shadow-lg p-8 flex flex-col items-center text-center transform hover:scale-105 transition-transform duration-300 animate-fadeInUp delay-300">
+                    <i data-lucide="map" class="text-sky-400 mb-4" style="width: 48px; height: 48px;"></i>
+                    <h3 class="text-xl font-semibold text-white mb-2">Custom Itinerary Planning</h3>
+                    <p class="text-gray-300 text-sm">Personalized itineraries tailored to your preferences and interests.</p>
+                </div>
+                <div class="bg-gray-800 rounded-xl shadow-lg p-8 flex flex-col items-center text-center transform hover:scale-105 transition-transform duration-300 animate-fadeInUp delay-400">
+                    <i data-lucide="shield-check" class="text-sky-400 mb-4" style="width: 48px; height: 48px;"></i>
+                    <h3 class="text-xl font-semibold text-white mb-2">Travel Insurance</h3>
+                    <p class="text-gray-300 text-sm">Find the best travel insurance plans for peace of mind.</p>
+                </div>
+                <div class="bg-gray-800 rounded-xl shadow-lg p-8 flex flex-col items-center text-center transform hover:scale-105 transition-transform duration-300 animate-fadeInUp delay-500">
+                    <i data-lucide="globe" class="text-sky-400 mb-4" style="width: 48px; height: 48px;"></i>
+                    <h3 class="text-xl font-semibold text-white mb-2">Local Guides & Tours</h3>
+                    <p class="text-gray-300 text-sm">Connect with local experts for authentic experiences.</p>
+                </div>
+                <div class="bg-gray-800 rounded-xl shadow-lg p-8 flex flex-col items-center text-center transform hover:scale-105 transition-transform duration-300 animate-fadeInUp delay-600">
+                    <i data-lucide="messages-square" class="text-sky-400 mb-4" style="width: 48px; height: 48px;"></i>
+                    <h3 class="text-xl font-semibold text-white mb-2">24/7 Support</h3>
+                    <p class="text-gray-300 text-sm">Assistance available around the clock, wherever you are.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- How It Works Section -->
+    <section id="how-it-works" class="py-16 md:py-24 bg-gray-950">
+        <div class="container mx-auto px-6 max-w-5xl">
+            <h2 class="text-3xl md:text-4xl font-bold text-center text-white mb-12 animate-fadeInUp">
+                How It Works: Simple Steps to Stress-Free Travel
+            </h2>
+            <div class="grid grid-cols-1 md:grid-cols-3 gap-10">
+                <div class="flex flex-col items-center text-center animate-fadeInUp delay-100">
+                    <div class="relative w-24 h-24 flex items-center justify-center bg-sky-500 rounded-full mb-6 shadow-xl">
+                        <span class="text-4xl font-extrabold text-white">1</span>
+                        <div class="absolute w-24 h-24 border-2 border-sky-500 rounded-full animate-ping-slow opacity-75"></div>
+                    </div>
+                    <h3 class="text-2xl font-semibold text-white mb-3">Tell Us Your Needs</h3>
+                    <p class="text-gray-300">Share your travel dreams and requirements through our easy form.</p>
+                </div>
+                <div class="flex flex-col items-center text-center animate-fadeInUp delay-300">
+                    <div class="relative w-24 h-24 flex items-center justify-center bg-sky-500 rounded-full mb-6 shadow-xl">
+                        <span class="text-4xl font-extrabold text-white">2</span>
+                        <div class="absolute w-24 h-24 border-2 border-sky-500 rounded-full animate-ping-slow opacity-75"></div>
+                    </div>
+                    <h3 class="text-2xl font-semibold text-white mb-3">Receive Personalized Plan</h3>
+                    <p class="text-gray-300">Our experts craft a tailored travel plan just for you.</p>
+                </div>
+                <div class="flex flex-col items-center text-center animate-fadeInUp delay-500">
+                    <div class="relative w-24 h-24 flex items-center justify-center bg-sky-500 rounded-full mb-6 shadow-xl">
+                        <span class="text-4xl font-extrabold text-white">3</span>
+                        <div class="absolute w-24 h-24 border-2 border-sky-500 rounded-full animate-ping-slow opacity-75"></div>
+                    </div>
+                    <h3 class="text-2xl font-semibold text-white mb-3">Enjoy Your Journey</h3>
+                    <p class="text-gray-300">Relax and experience your trip with our full support.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Testimonials Section -->
+    <section id="testimonials" class="py-16 md:py-24 bg-gray-900">
+        <div class="container mx-auto px-6">
+            <h2 class="text-3xl md:text-4xl font-bold text-center text-white mb-12 animate-fadeInUp">
+                What Our Travelers Say
+            </h2>
+            <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8" id="testimonial-list">
+                <!-- Testimonial cards will be dynamically inserted here by JavaScript -->
+            </div>
+        </div>
+    </section>
+
+    <!-- Call to Action Section (Contact) -->
+    <section id="contact" class="bg-gradient-to-br from-indigo-950 to-gray-900 text-white py-16 md:py-20 text-center">
+        <div class="container mx-auto px-6">
+            <h2 class="text-3xl md:text-4xl font-bold mb-4 animate-fadeInUp">
+                Ready for Your Next Adventure?
+            </h2>
+            <p class="text-lg md:text-xl mb-8 opacity-90 max-w-3xl mx-auto animate-fadeInUp delay-200">
+                Let us handle the details so you can focus on making memories. Contact us today!
+            </p>
+            <a
+                href="mailto:info@travelassistpro.com" target="_blank"
+                class="inline-flex items-center px-8 py-4 bg-sky-500 text-white font-bold rounded-full shadow-lg hover:bg-sky-600 transition duration-300 transform hover:scale-105 animate-fadeInUp delay-300"
+            >
+                Contact Our Team <i data-lucide="mail" class="ml-2" style="width: 20px; height: 20px;"></i>
+            </a>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="bg-gray-950 text-gray-400 py-12">
+        <div class="container mx-auto px-6 grid grid-cols-1 md:grid-cols-3 gap-8">
+            <!-- About Us -->
+            <div>
+                <h3 class="text-xl font-semibold text-white mb-4">Travel Assist Pro</h3>
+                <p class="text-sm">
+                    Your dedicated partner for stress-free and memorable travel experiences worldwide.
+                </p>
+            </div>
+            <!-- Quick Links -->
+            <div>
+                <h3 class="text-xl font-semibold text-white mb-4">Quick Links</h3>
+                <ul class="space-y-2">
+                    <li><a href="#home" class="hover:text-sky-400 transition duration-300 text-sm">Home</a></li>
+                    <li><a href="#services" class="hover:text-sky-400 transition duration-300 text-sm">Services</a></li>
+                    <li><a href="#how-it-works" class="hover:text-sky-400 transition duration-300 text-sm">How It Works</a></li>
+                    <li><a href="#testimonials" class="hover:text-sky-400 transition duration-300 text-sm">Testimonials</a></li>
+                    <li><a href="#contact" class="hover:text-sky-400 transition duration-300 text-sm">Contact</a></li>
+                    <li><a href="#" class="hover:text-sky-400 transition duration-300 text-sm">Privacy Policy</a></li>
+                    <li><a href="#" class="hover:text-sky-400 transition duration-300 text-sm">Terms of Service</a></li>
+                </ul>
+            </div>
+            <!-- Contact Info & Social -->
+            <div>
+                <h3 class="text-xl font-semibold text-white mb-4">Connect With Us</h3>
+                <p class="text-sm">Email: info@travelassistpro.com</p>
+                <p class="text-sm">Phone: +1 (123) 456-7890</p>
+                <div class="flex space-x-4 mt-4">
+                    <a href="#" target="_blank" class="text-gray-400 hover:text-white transition duration-300">
+                        <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-facebook"><path d="M18 2h-3a5 5 0 0 0-5 5v3H7v4h3v8h4v-8h3l1-4h-4V7a1 1 0 0 1 1-1h3z"/></svg>
+                    </a>
+                    <a href="#" target="_blank" class="text-gray-400 hover:text-white transition duration-300">
+                        <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-instagram"><rect width="20" height="20" x="2" y="2" rx="5" ry="5"/><path d="M16 11.37A4 4 0 1 1 12.63 8 4 4 0 0 1 16 11.37z"/><line x1="17.5" x2="17.51" y1="6.5" y2="6.5"/></svg>
+                    </a>
+                    <a href="#" target="_blank" class="text-gray-400 hover:text-white transition duration-300">
+                        <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-twitter"><path d="M22 4s-.7 2.1-2 3.4c1.6 10-9.4 17-17 17a19.11 19.11 0 0 1-5-1.2c.6 0 2.4.1 4.9-1.3C3.6 15 1 12.7 1 7.2s2.5-5.3 4.9-5.3c-.4-.1-.7-.1-1.1-.1C11.5 13.6 14.5 12 17 7.2c-1.6-.4-3.2-1.3-4.7-2.3C15 2.5 17.5 2 22 4Z"/></svg>
+                    </a>
+                </div>
+            </div>
+        </div>
+        <div class="border-t border-gray-800 mt-8 pt-8 text-center text-sm text-gray-500">
+            &copy; <span id="current-year"></span> Travel Assist Pro. All rights reserved.
+        </div>
+    </footer>
+
+    <!-- Cookie Policy Popup -->
+    <div id="cookie-banner" class="fixed inset-0 z-[999] bg-black bg-opacity-80 flex items-center justify-center p-4 transform opacity-0 pointer-events-none transition-opacity duration-500 ease-out">
+        <div class="bg-gray-800 text-gray-200 p-8 md:p-12 rounded-xl shadow-2xl max-w-lg w-full transform scale-95 transition-transform duration-500 ease-out">
+            <div class="flex flex-col items-center text-center">
+                <svg xmlns="http://www.w3.org/2000/svg" width="40" height="40" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-cookie text-sky-400 mb-6 flex-shrink-0">
+                    <path d="M12 2a10 10 0 1 0 10 10 10 10 0 0 0-10-10z"></path>
+                    <path d="M11 6a1 1 0 1 1 1-1 1 1 0 0 1-1 1z"></path>
+                    <path d="M7 11a1 1 0 1 1 1-1 1 1 0 0 1-1 1z"></path>
+                    <path d="M16 11a1 1 0 1 1 1-1 1 1 0 0 1-1 1z"></path>
+                    <path d="M12 17a1 1 0 1 1 1-1 1 1 0 0 1-1 1z"></path>
+                    <path d="M7 7a1 1 0 1 1 1-1 1 1 0 0 1-1 1z"></path>
+                    <path d="M16 16a1 1 0 1 1 1-1 1 1 0 0 1-1 1z"></path>
+                </svg>
+                <h2 class="text-3xl font-bold text-white mb-4">Cookie Policy</h2>
+                <p class="text-base md:text-lg leading-relaxed mb-8">
+                    We use cookies to enhance your browsing experience and analyze site traffic. By clicking “Allow”, you consent to our use of cookies.
+                </p>
+            </div>
+            <div class="flex flex-col sm:flex-row space-y-4 sm:space-y-0 sm:space-x-4 w-full justify-center">
+                <button id="allow-cookies-button" class="bg-sky-500 hover:bg-sky-600 text-white font-bold py-3 px-8 rounded-xl shadow-lg transition duration-300 transform hover:scale-105 uppercase tracking-wide whitespace-nowrap">
+                    Allow
+                </button>
+                <button id="decline-cookies-button" class="bg-gray-600 hover:bg-gray-700 text-gray-200 font-bold py-3 px-8 rounded-xl shadow-lg transition duration-300 transform hover:scale-105 uppercase tracking-wide whitespace-nowrap">
+                    Decline
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        document.addEventListener('DOMContentLoaded', () => {
+            // Initialize Lucide Icons for the page content
+            lucide.createIcons();
+
+            // Set current year in footer
+            document.getElementById('current-year').textContent = new Date().getFullYear();
+
+            // Mobile Menu Toggle
+            const mobileMenuButton = document.getElementById('mobile-menu-button');
+            const mobileMenuOverlay = document.getElementById('mobile-menu-overlay');
+            const menuIcon = mobileMenuButton.querySelector('.menu-icon');
+            const closeIcon = mobileMenuButton.querySelector('.close-icon');
+
+            mobileMenuButton.addEventListener('click', () => {
+                const isOpen = mobileMenuOverlay.classList.contains('hidden');
+                if (isOpen) {
+                    mobileMenuOverlay.classList.remove('hidden');
+                    menuIcon.classList.add('hidden');
+                    closeIcon.classList.remove('hidden');
+                } else {
+                    mobileMenuOverlay.classList.add('hidden');
+                    menuIcon.classList.remove('hidden');
+                    closeIcon.classList.add('hidden');
+                }
+            });
+
+            // Close mobile menu when a link is clicked
+            window.closeMobileMenu = () => {
+                mobileMenuOverlay.classList.add('hidden');
+                menuIcon.classList.remove('hidden');
+                closeIcon.classList.add('hidden');
+            };
+
+            // Testimonial Data
+            const testimonials = [
+                {
+                    id: 1,
+                    name: 'Emily R.',
+                    location: 'New York, USA',
+                    quote: 'Travel Assist Pro made my dream trip to Japan a reality! Every detail was handled perfectly, from visas to local tours. Highly recommend!',
+                    rating: 5,
+                    avatar: 'https://placehold.co/80x80/0f172a/67e8f9?text=ER'
+                },
+                {
+                    id: 2,
+                    name: 'David L.',
+                    location: 'London, UK',
+                    quote: 'Their 24/7 support saved my trip when my flight was delayed. Professional and incredibly helpful. Best travel service out there.',
+                    rating: 5,
+                    avatar: 'https://placehold.co/80x80/0f172a/67e8f9?text=DL'
+                },
+                {
+                    id: 3,
+                    name: 'Sophia M.',
+                    location: 'Sydney, Australia',
+                    quote: 'The personalized itinerary for my European adventure was fantastic. Discovered so many hidden gems thanks to their local insights.',
+                    rating: 4,
+                    avatar: 'https://placehold.co/80x80/0f172a/67e8f9?text=SM'
+                },
+                {
+                    id: 4,
+                    name: 'Omar K.',
+                    location: 'Dubai, UAE',
+                    quote: 'Visa process was daunting, but Travel Assist Pro handled everything with ease. Smooth and efficient service.',
+                    rating: 5,
+                    avatar: 'https://placehold.co/80x80/0f172a/67e8f9?text=OK'
+                },
+                {
+                    id: 5,
+                    name: 'Lena P.',
+                    location: 'Berlin, Germany',
+                    quote: 'Booking flights and hotels used to be a headache. Now, it\'s a breeze. Their platform is intuitive and support is top-notch.',
+                    rating: 4,
+                    avatar: 'https://placehold.co/80x80/0f172a/67e8f9?text=LP'
+                },
+                {
+                    id: 6,
+                    name: 'Carlos G.',
+                    location: 'Rio, Brazil',
+                    quote: 'The local guide they connected me with in Peru was amazing. Made my Amazon trek unforgettable and safe.',
+                    rating: 5,
+                    avatar: 'https://placehold.co/80x80/0f172a/67e8f9?text=CG'
+                }
+            ];
+
+            // Function to render testimonial cards
+            const renderTestimonialCards = () => {
+                const testimonialList = document.getElementById('testimonial-list');
+                testimonialList.innerHTML = ''; // Clear existing content
+                testimonials.forEach((testimonial, index) => {
+                    const testimonialCardHtml = `
+                        <div class="bg-gray-800 p-8 rounded-xl shadow-lg border border-gray-700 flex flex-col justify-between h-full transform hover:scale-[1.02] transition-transform duration-300 animate-fadeInUp delay-${index * 100}">
+                            <div class="mb-6">
+                                <div class="flex text-yellow-500 mb-3">
+                                    ${Array(5).fill().map((_, i) => `
+                                        <i data-lucide="star" class="${i < testimonial.rating ? 'fill-current' : 'text-gray-600'}" style="width: 20px; height: 20px;"></i>
+                                    `).join('')}
+                                </div>
+                                <p class="italic text-gray-200 leading-relaxed text-lg">"${testimonial.quote}"</p>
+                            </div>
+                            <div class="flex items-center mt-4">
+                                <img src="${testimonial.avatar}" alt="${testimonial.name}" class="w-12 h-12 rounded-full mr-4 border-2 border-sky-400">
+                                <div>
+                                    <p class="font-semibold text-white text-lg">${testimonial.name}</p>
+                                    <p class="text-gray-400 text-sm">${testimonial.location}</p>
+                                </div>
+                            </div>
+                        </div>
+                    `;
+                    testimonialList.insertAdjacentHTML('beforeend', testimonialCardHtml);
+                });
+                lucide.createIcons(); // Re-render Lucide icons after adding new HTML
+            };
+
+            // Initial rendering of testimonials
+            renderTestimonialCards();
+
+            // Cookie banner logic
+            const cookieBanner = document.getElementById('cookie-banner');
+            const cookieContent = cookieBanner.querySelector('div:nth-child(1)');
+            const allowButton = document.getElementById('allow-cookies-button');
+            const declineButton = document.getElementById('decline-cookies-button');
+            const localStorageKey = 'travelAssistCookieConsent';
+
+            const consentGiven = localStorage.getItem(localStorageKey);
+
+            if (!consentGiven) {
+                setTimeout(() => {
+                    cookieBanner.style.opacity = '1';
+                    cookieBanner.style.pointerEvents = 'auto';
+                    cookieContent.style.transform = 'scale(1)';
+                }, 500);
+            } else {
+                cookieBanner.remove();
+            }
+
+            const hidePopup = () => {
+                cookieBanner.style.opacity = '0';
+                cookieBanner.style.pointerEvents = 'none';
+                cookieContent.style.transform = 'scale(0.95)';
+                cookieBanner.addEventListener('transitionend', () => {
+                    cookieBanner.remove();
+                }, { once: true });
+            };
+
+            allowButton.addEventListener('click', () => {
+                localStorage.setItem(localStorageKey, 'true');
+                hidePopup();
+            });
+
+            declineButton.addEventListener('click', () => {
+                hidePopup();
+            });
+        });
+    </script>
+</body>
+</html>
